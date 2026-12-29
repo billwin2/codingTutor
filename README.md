@@ -1,5 +1,7 @@
 # codingTutor
 
+**Live app:** https://ai-codingtutor.vercel.app
+
 codingTutor is an AI-assisted coding tool designed to help users improve their programming skills. It allows users to ask technical questions, debug code, and receive feedback on code quality and best practices through a simple web interface.
 
 This project is currently under active development. Features and structure may change as the application evolves.

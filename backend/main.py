@@ -24,7 +24,10 @@ app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["https://coding-tutor-woad.vercel.app"],
+    allow_origins=[
+        "https://ai-codingtutor.vercel.app",
+        "https://coding-tutor-woad.vercel.app",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
