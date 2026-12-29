@@ -2,79 +2,89 @@
 
 **Live app:** https://ai-codingtutor.vercel.app
 
-codingTutor is an AI-assisted coding tool designed to help users improve their programming skills. It allows users to ask technical questions, debug code, and receive feedback on code quality and best practices through a simple web interface.
+codingTutor is an AI-assisted web app that helps people improve their programming. Users can ask technical questions, debug code, and get feedback on code quality in 10 languages.
 
-This project is currently under active development. Features and structure may change as the application evolves.
-
----
-
-## Tech Stack
-
-- **Frontend:** React, Vite, TypeScript, Tailwind CSS
-- **Backend:** FastAPI (Python) with OpenAI integration
-- **Containerization:** Docker and Docker Compose
-
----
-
-## Getting Started (Docker)
-
-### Prerequisites
-
-- Docker Desktop must be installed and running
-
-### Setup
-
-1. In the `backend/` directory, create a `.env` file with the following content:
-OPENAI_API_KEY=your-api-key-here
-Replace `your-api-key-here` with your actual OpenAI API key.
-
-2. From the root project directory, build and start the containers:
-
-
-3. Once running, the application will be available at:
-
-- Frontend: http://localhost:3000  
-- Backend API docs: http://localhost:8000/docs
-
-## Backend address
-
-The frontend reads the backend address from `VITE_API_URL` when it is built, and uses `http://localhost:8000` if it is not set. For a deployed frontend, set `VITE_API_URL` to the backend's public address and redeploy.
-
-## Project Structure
-codingTutor/
-    backend/
-        Dockerfile
-        main.py
-        requirements.txt
-    frontend/
-        Dockerfile
-        src/
-        public/
-    dockero-compose.yml
-    ReadME.md
-    .gitignore
-
+![Coding Tutor answering a question about Python](docs/screenshot.jpg)
 
 ## Features
 
-- Submit general coding questions
-- Debug code snippets with AI assistance
+- Ask general coding questions
+- Debug code, with a corrected version and an explanation
 - Review code for readability and best practices
-- Containerized development environment using Docker Compose
+- Answers formatted with headings, lists and code blocks
 
-## Planned Improvements
+## Tech stack
 
-- Persistent chat or code history
-- Syntax highlighting in AI responses
+- **Frontend:** React, TypeScript, Vite, Tailwind CSS
+- **Backend:** Python, FastAPI, OpenAI API
+- **Hosting:** Vercel, with the frontend and backend as separate projects
+- **Local setup:** Docker Compose
+
+## How it works
+
+1. The React frontend sends the question or code, and the chosen language, to the backend.
+2. The FastAPI backend adds instructions for the task (`/ask`, `/debug` or `/review`) and calls the OpenAI API.
+3. The answer goes back to the frontend, which displays it as formatted text.
+
+The OpenAI key is stored only on the backend, so it is never sent to the browser.
+
+## Run it locally
+
+You need [Docker Desktop](https://www.docker.com/products/docker-desktop/) running and an [OpenAI API key](https://platform.openai.com/api-keys) with credit.
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/billwin2/codingTutor.git
+   cd codingTutor
+   ```
+
+2. Create a file called `backend/.env` containing your key:
+
+   ```
+   OPENAI_API_KEY=your-api-key-here
+   ```
+
+3. Build and start the app:
+
+   ```bash
+   docker compose up --build
+   ```
+
+4. Open the app at http://localhost:3000. The API docs are at http://localhost:8000/docs.
+
+## Deployment settings
+
+| Project | Variable | Value |
+|---|---|---|
+| Backend | `OPENAI_API_KEY` | Your OpenAI API key |
+| Frontend | `VITE_API_URL` | The backend's public address |
+
+The frontend reads `VITE_API_URL` when it is built, so redeploy after changing it. If it is not set, the frontend uses `http://localhost:8000`. The backend only accepts browser requests from the addresses in `allow_origins` in `backend/main.py`.
+
+## Project structure
+
+```
+codingTutor/
+├── backend/
+│   ├── Dockerfile
+│   ├── main.py
+│   └── requirements.txt
+├── docs/
+├── frontend/
+│   ├── Dockerfile
+│   ├── public/
+│   └── src/
+├── docker-compose.yml
+└── README.md
+```
+
+## Planned improvements
+
+- Syntax highlighting in answers
+- Saved chat or code history
 - User authentication (optional)
-- Deployment to a public cloud platform
-- UI enhancements
 
 ## Author
 
-Created by [@billwin2](https://github.com/billwin2)
-
-This project is part of an independent software development portfolio.
-
-
-
+Created by [@billwin2](https://github.com/billwin2) as part of an independent software development portfolio.

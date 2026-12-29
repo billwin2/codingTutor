@@ -1,4 +1,6 @@
 import React from 'react';
+import Markdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 
 interface OutputBoxProps {
     response: string;
@@ -14,9 +16,11 @@ const OutputBox: React.FC<OutputBoxProps> = ({ response, error }) => {
                 </div>
             )}
             {response && (
-                <div className="bg-gray-900 text-green-400 p-4 rounded-lg overflow-x-auto whitespace-pre-wrap text-sm">
-                    <h3 className="text-lg font-semibold text-white mb-2">Response:</h3>
-                    <pre className="whitespace-pre-wrap break-words">{response}</pre>
+                <div className="bg-gray-900 p-4 rounded-lg">
+                    <h2 className="text-lg font-semibold text-white mb-2">Response:</h2>
+                    <div className="prose prose-sm prose-invert max-w-none break-words prose-pre:bg-black prose-pre:text-green-400">
+                        <Markdown remarkPlugins={[remarkGfm]}>{response}</Markdown>
+                    </div>
                 </div>
             )}
         </div>
