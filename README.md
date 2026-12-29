@@ -34,6 +34,10 @@ Replace `your-api-key-here` with your actual OpenAI API key.
 - Frontend: http://localhost:3000  
 - Backend API docs: http://localhost:8000/docs
 
+## Backend address
+
+The frontend reads the backend address from `VITE_API_URL` when it is built, and uses `http://localhost:8000` if it is not set. For a deployed frontend, set `VITE_API_URL` to the backend's public address and redeploy.
+
 ## Project Structure
 codingTutor/
     backend/
