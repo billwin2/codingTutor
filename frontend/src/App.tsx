@@ -3,6 +3,9 @@ import InputBox from './components/InputBox.tsx';
 import OutputBox from './components/OutputBox';
 import Spinner from './components/Spinner';
 
+// Backend address, set at build time. Falls back to the local backend.
+const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:8000').replace(/\/+$/, '');
+
 const App: React.FC = () => {
     const [question, setQuestion] = useState('');
     const [task, setTask] = useState('ask');
@@ -38,7 +41,7 @@ const App: React.FC = () => {
               ? { question, language }
               : { code: question, language };
   
-          const res = await fetch(`https://codingtutor.onrender.com${endpoint}`, {
+          const res = await fetch(`${API_URL}${endpoint}`, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify(payload)
