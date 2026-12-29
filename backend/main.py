@@ -27,6 +27,9 @@ app.add_middleware(
     allow_origins=[
         "https://ai-codingtutor.vercel.app",
         "https://coding-tutor-woad.vercel.app",
+        # Local frontend: Docker, then the Vite dev server
+        "http://localhost:3000",
+        "http://localhost:5173",
     ],
     allow_credentials=True,
     allow_methods=["*"],
